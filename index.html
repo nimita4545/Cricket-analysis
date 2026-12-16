@@ -8,48 +8,16 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     font-family: 'Segoe UI', Tahoma, sans-serif;
-    background: linear-gradient(135deg, #0b3d2e, #14532d, #1b4332);
+    background: #f0f4f1;
     min-height: 100vh;
     padding: 24px 16px;
-    color: #eee;
+    color: #1f3d2b;
   }
-  header {
-    text-align: center;
-    margin-bottom: 22px;
-  }
-  header h1 { font-size: 1.8rem; color: #fff; margin-bottom: 4px; }
-  header p { color: #a7d7c5; font-size: 0.9rem; }
+  header { text-align: center; margin-bottom: 22px; }
+  header h1 { font-size: 1.8rem; color: #14532d; margin-bottom: 4px; }
+  header p { color: #5c7a6a; font-size: 0.9rem; }
 
   .container { max-width: 1180px; margin: 0 auto; }
-
-  /* ---------- Top controls ---------- */
-  .controls {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-    justify-content: center;
-    margin-bottom: 22px;
-  }
-  .btn {
-    border: none;
-    border-radius: 10px;
-    padding: 10px 18px;
-    font-size: 0.88rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background 0.2s, transform 0.1s;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-  .btn:active { transform: scale(0.96); }
-  .btn-primary { background: #2ecc71; color: #fff; }
-  .btn-primary:hover { background: #27ae60; }
-  .btn-upload { background: #3498db; color: #fff; }
-  .btn-upload:hover { background: #2980b9; }
-  .btn-download { background: #9b59b6; color: #fff; }
-  .btn-download:hover { background: #8e44ad; }
-  input[type="file"] { display: none; }
 
   /* ---------- Summary cards ---------- */
   .summary {
@@ -59,28 +27,29 @@
     margin-bottom: 22px;
   }
   .stat-card {
-    background: rgba(255,255,255,0.06);
-    border: 1px solid rgba(255,255,255,0.1);
+    background: #fff;
+    border: 1px solid #e2ece5;
     border-radius: 14px;
     padding: 16px;
     text-align: center;
-    backdrop-filter: blur(8px);
+    box-shadow: 0 3px 10px rgba(20, 83, 45, 0.06);
   }
   .stat-card .value {
     font-size: 1.7rem;
     font-weight: 700;
-    color: #2ecc71;
+    color: #2e8b57;
     font-variant-numeric: tabular-nums;
   }
+  .stat-card .value.small { font-size: 1.05rem; }
   .stat-card .label {
     font-size: 0.78rem;
-    color: #a7d7c5;
+    color: #6b8a7a;
     margin-top: 4px;
     text-transform: uppercase;
     letter-spacing: 0.5px;
   }
 
-  /* ---------- Panels ---------- */
+  /* ---------- Panels / Charts ---------- */
   .panels {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -89,15 +58,15 @@
   }
   @media (max-width: 760px) { .panels { grid-template-columns: 1fr; } }
   .panel {
-    background: rgba(255,255,255,0.06);
-    border: 1px solid rgba(255,255,255,0.1);
+    background: #fff;
+    border: 1px solid #e2ece5;
     border-radius: 14px;
     padding: 16px;
-    backdrop-filter: blur(8px);
+    box-shadow: 0 3px 10px rgba(20, 83, 45, 0.06);
   }
   .panel h3 {
     font-size: 0.95rem;
-    color: #a7d7c5;
+    color: #14532d;
     margin-bottom: 12px;
     text-transform: uppercase;
     letter-spacing: 0.5px;
@@ -115,25 +84,25 @@
   }
   .filters input, .filters select {
     padding: 9px 12px;
-    border: 1px solid rgba(255,255,255,0.2);
+    border: 1px solid #cfe0d6;
     border-radius: 8px;
-    background: rgba(255,255,255,0.08);
-    color: #fff;
+    background: #fff;
+    color: #1f3d2b;
     font-size: 0.88rem;
     outline: none;
   }
-  .filters input::placeholder { color: #9bb7ad; }
-  .filters input:focus, .filters select:focus { border-color: #2ecc71; }
-  .filters select option { background: #14532d; color: #fff; }
-  .filter-count { margin-left: auto; font-size: 0.82rem; color: #a7d7c5; }
+  .filters input::placeholder { color: #9bb7a8; }
+  .filters input:focus, .filters select:focus { border-color: #2e8b57; }
+  .filter-count { margin-left: auto; font-size: 0.82rem; color: #6b8a7a; }
 
   /* ---------- Table ---------- */
   .table-wrap {
-    background: rgba(255,255,255,0.06);
-    border: 1px solid rgba(255,255,255,0.1);
+    background: #fff;
+    border: 1px solid #e2ece5;
     border-radius: 14px;
     overflow: auto;
     max-height: 60vh;
+    box-shadow: 0 3px 10px rgba(20, 83, 45, 0.06);
   }
   table {
     width: 100%;
@@ -144,7 +113,7 @@
   thead th {
     position: sticky;
     top: 0;
-    background: #14532d;
+    background: #2e8b57;
     color: #fff;
     padding: 11px 12px;
     text-align: left;
@@ -153,63 +122,33 @@
     user-select: none;
     z-index: 2;
   }
-  thead th:hover { background: #1b4332; }
+  thead th:hover { background: #246b45; }
   thead th .ind { font-size: 0.7rem; opacity: 0.7; margin-left: 3px; }
-  thead th.sorted .ind { opacity: 1; color: #2ecc71; }
+  thead th.sorted .ind { opacity: 1; color: #c9f5d9; }
   tbody td {
     padding: 9px 12px;
-    border-bottom: 1px solid rgba(255,255,255,0.08);
+    border-bottom: 1px solid #eef4f0;
     white-space: nowrap;
+    color: #1f3d2b;
   }
-  tbody tr:nth-child(even) td { background: rgba(255,255,255,0.03); }
-  tbody tr:hover td { background: rgba(46,204,113,0.12); }
-  .rank {
-    color: #2ecc71;
-    font-weight: 700;
-    width: 36px;
-  }
+  tbody tr:nth-child(even) td { background: #f8fbf9; }
+  tbody tr:hover td { background: #e8f5ec; }
   .no-data {
     text-align: center;
     padding: 30px;
-    color: #9bb7ad;
+    color: #8aa89a;
     font-style: italic;
   }
-
-  /* ---------- Toast ---------- */
-  .toast {
-    position: fixed;
-    bottom: 24px;
-    left: 50%;
-    transform: translateX(-50%) translateY(100px);
-    background: #14532d;
-    color: #fff;
-    padding: 12px 20px;
-    border-radius: 10px;
-    font-size: 0.9rem;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
-    transition: transform 0.3s;
-    z-index: 200;
-    border: 1px solid #2ecc71;
-  }
-  .toast.show { transform: translateX(-50%) translateY(0); }
-  .toast.error { background: #7f1d1d; border-color: #e74c3c; }
 </style>
 </head>
 <body>
 
   <header>
     <h1>🏏 Cricket Statistical Analysis</h1>
-    <p>Explore batting & bowling stats — use the sample data or upload your own CSV</p>
+    <p>Batting & bowling performance overview</p>
   </header>
 
   <div class="container">
-    <div class="controls">
-      <button class="btn btn-primary" id="sampleBtn">📋 Load Sample Data</button>
-      <button class="btn btn-upload" id="uploadBtn">⬆ Upload CSV</button>
-      <input type="file" id="fileInput" accept=".csv,text/csv" />
-      <button class="btn btn-download" id="downloadBtn">⬇ Download Stats CSV</button>
-    </div>
-
     <!-- Summary cards -->
     <div class="summary" id="summary"></div>
 
@@ -245,32 +184,29 @@
     </div>
   </div>
 
-  <div class="toast" id="toast"></div>
-
 <script>
   /* ============================================================
-     SAMPLE DATA
+     FIXED DATASET
   ============================================================ */
   const SAMPLE_DATA = [
-    { name: "Virat Kohli",    role: "Batsman",    matches: 280, runs: 13848, balls: 14400, fours: 1290, sixes: 260, wickets: 4,  overs: 20,  runsConceded: 120, best: 183 },
-    { name: "Rohit Sharma",   role: "Batsman",    matches: 260, runs: 10709, balls: 11500, fours: 980,  sixes: 290, wickets: 8,  overs: 40,  runsConceded: 250, best: 264 },
-    { name: "Sachin Tendulkar",role: "Batsman",   matches: 463, runs: 18426, balls: 21367, fours: 2016, sixes: 195, wickets: 154,overs: 805, runsConceded: 3900,best: 200 },
-    { name: "MS Dhoni",       role: "All-rounder",matches: 350, runs: 10773, balls: 12300, fours: 820,  sixes: 229, wickets: 1,  overs: 5,   runsConceded: 30,  best: 183 },
-    { name: "AB de Villiers", role: "Batsman",    matches: 228, runs: 9577,  balls: 9200,  fours: 880,  sixes: 204, wickets: 7,  overs: 30,  runsConceded: 190, best: 176 },
-    { name: "Jasprit Bumrah", role: "Bowler",     matches: 130, runs: 120,   balls: 400,   fours: 10,   sixes: 2,   wickets: 240,overs: 1150,runsConceded: 5400,best: 6 },
-    { name: "Mitchell Starc", role: "Bowler",     matches: 150, runs: 450,   balls: 800,   fours: 30,   sixes: 8,   wickets: 270,overs: 1300,runsConceded: 6100,best: 6 },
-    { name: "Ravindra Jadeja",role: "All-rounder",matches: 200, runs: 2600,  balls: 3200,  fours: 200,  sixes: 60,  wickets: 220,overs: 1800,runsConceded: 7500,best: 7 },
-    { name: "Shakib Al Hasan",role: "All-rounder",matches: 240, runs: 7200,  balls: 8500,  fours: 650,  sixes: 120, wickets: 300,overs: 2100,runsConceded: 8800,best: 7 },
-    { name: "Babar Azam",     role: "Batsman",    matches: 110, runs: 5600,  balls: 6200,  fours: 540,  sixes: 70,  wickets: 0,  overs: 0,   runsConceded: 0,   best: 158 },
-    { name: "Kane Williamson",role: "Batsman",    matches: 165, runs: 6800,  balls: 7900,  fours: 620,  sixes: 50,  wickets: 35, overs: 300, runsConceded: 1500,best: 148 },
-    { name: "Trent Boult",    role: "Bowler",     matches: 140, runs: 180,   balls: 500,   fours: 15,   sixes: 3,   wickets: 250,overs: 1200,runsConceded: 5600,best: 7 }
+    { name: "Virat Kohli",       role: "Batsman",    matches: 280, runs: 13848, balls: 14400, fours: 1290, sixes: 260, wickets: 4,   overs: 20,   runsConceded: 120,  best: 183 },
+    { name: "Rohit Sharma",      role: "Batsman",    matches: 260, runs: 10709, balls: 11500, fours: 980,  sixes: 290, wickets: 8,   overs: 40,   runsConceded: 250,  best: 264 },
+    { name: "Sachin Tendulkar",  role: "Batsman",    matches: 463, runs: 18426, balls: 21367, fours: 2016, sixes: 195, wickets: 154, overs: 805,  runsConceded: 3900, best: 200 },
+    { name: "MS Dhoni",          role: "All-rounder",matches: 350, runs: 10773, balls: 12300, fours: 820,  sixes: 229, wickets: 1,   overs: 5,    runsConceded: 30,   best: 183 },
+    { name: "AB de Villiers",    role: "Batsman",    matches: 228, runs: 9577,  balls: 9200,  fours: 880,  sixes: 204, wickets: 7,   overs: 30,   runsConceded: 190,  best: 176 },
+    { name: "Jasprit Bumrah",    role: "Bowler",     matches: 130, runs: 120,   balls: 400,   fours: 10,   sixes: 2,   wickets: 240, overs: 1150, runsConceded: 5400, best: 6 },
+    { name: "Mitchell Starc",    role: "Bowler",     matches: 150, runs: 450,   balls: 800,   fours: 30,   sixes: 8,   wickets: 270, overs: 1300, runsConceded: 6100, best: 6 },
+    { name: "Ravindra Jadeja",   role: "All-rounder",matches: 200, runs: 2600,  balls: 3200,  fours: 200,  sixes: 60,  wickets: 220, overs: 1800, runsConceded: 7500, best: 7 },
+    { name: "Shakib Al Hasan",   role: "All-rounder",matches: 240, runs: 7200,  balls: 8500,  fours: 650,  sixes: 120, wickets: 300, overs: 2100, runsConceded: 8800, best: 7 },
+    { name: "Babar Azam",        role: "Batsman",    matches: 110, runs: 5600,  balls: 6200,  fours: 540,  sixes: 70,  wickets: 0,   overs: 0,    runsConceded: 0,    best: 158 },
+    { name: "Kane Williamson",   role: "Batsman",    matches: 165, runs: 6800,  balls: 7900,  fours: 620,  sixes: 50,  wickets: 35,  overs: 300,  runsConceded: 1500, best: 148 },
+    { name: "Trent Boult",       role: "Bowler",     matches: 140, runs: 180,   balls: 500,   fours: 15,   sixes: 3,   wickets: 250, overs: 1200, runsConceded: 5600, best: 7 }
   ];
 
   /* ============================================================
      STATE
   ============================================================ */
-  let players = [];        // raw player objects
-  let computed = [];       // with derived stats
+  let computed = [];
   let filtered = [];
   let sortCol = "runs";
   let sortDir = -1;
@@ -287,51 +223,30 @@
     const overs = +p.overs || 0;
     const best = +p.best || 0;
 
-    const average = matches > 0 ? (runs / matches) : 0;       // simplified batting avg
+    const average = matches > 0 ? runs / matches : 0;
     const strikeRate = balls > 0 ? (runs / balls) * 100 : 0;
-    const economy = overs > 0 ? (runsConceded / overs) : 0;
-    const boundaryRuns = (+p.fours || 0) * 4 + (+p.sixes || 0) * 6;
-    const boundaryPct = runs > 0 ? (boundaryRuns / runs) * 100 : 0;
+    const economy = overs > 0 ? runsConceded / overs : 0;
 
     return {
       name: p.name || "Unknown",
       role: p.role || "—",
-      matches,
-      runs,
-      balls,
+      matches, runs, balls,
       fours: +p.fours || 0,
       sixes: +p.sixes || 0,
-      wickets,
-      overs,
-      runsConceded,
-      best,
-      average,
-      strikeRate,
-      economy,
-      boundaryPct
+      wickets, overs, runsConceded, best,
+      average, strikeRate, economy
     };
   }
 
   /* ============================================================
      INIT
   ============================================================ */
-  function loadPlayers(arr) {
-    players = arr;
-    computed = arr.map(computeStats);
-    filtered = [...computed];
-    renderAll();
-  }
+  computed = SAMPLE_DATA.map(computeStats);
+  filtered = [...computed];
 
   /* ============================================================
-     RENDER
+     RENDER SUMMARY
   ============================================================ */
-  function renderAll() {
-    renderSummary();
-    renderCharts();
-    renderTable();
-    renderCount();
-  }
-
   function renderSummary() {
     const totalRuns = computed.reduce((s, p) => s + p.runs, 0);
     const totalWickets = computed.reduce((s, p) => s + p.wickets, 0);
@@ -351,20 +266,15 @@
 
     document.getElementById("summary").innerHTML = cards.map((c) => `
       <div class="stat-card">
-        <div class="value" style="${c.small ? 'font-size:1.05rem;' : ''}">${c.value}</div>
+        <div class="value ${c.small ? "small" : ""}">${c.value}</div>
         <div class="label">${c.label}${c.sub ? ` • ${c.sub}` : ""}</div>
       </div>
     `).join("");
   }
 
   /* ============================================================
-     BAR CHART — Top 6 run scorers (pure SVG)
+     CHARTS (pure SVG)
   ============================================================ */
-  function renderCharts() {
-    renderBarChart();
-    renderScatterChart();
-  }
-
   function renderBarChart() {
     const top = [...computed].sort((a, b) => b.runs - a.runs).slice(0, 6);
     const maxRuns = Math.max(1, ...top.map((p) => p.runs));
@@ -375,19 +285,16 @@
     top.forEach((p, i) => {
       const y = padT + i * barH + 6;
       const barW = ((W - padL - padR) * p.runs) / maxRuns;
-      svg += `<text x="${padL - 8}" y="${y + barH/2 + 4}" fill="#a7d7c5" font-size="11" text-anchor="end" font-family="Segoe UI">${escapeXml(p.name.split(' ')[0])}</text>`;
+      svg += `<text x="${padL - 8}" y="${y + barH/2 + 4}" fill="#3d6b52" font-size="11" text-anchor="end" font-family="Segoe UI">${escapeXml(p.name.split(' ')[0])}</text>`;
       svg += `<rect x="${padL}" y="${y + 4}" width="${barW}" height="${barH - 14}" rx="4" fill="url(#gradGreen)" />`;
-      svg += `<text x="${padL + barW + 6}" y="${y + barH/2 + 4}" fill="#fff" font-size="11" font-weight="600" font-family="Segoe UI">${p.runs}</text>`;
+      svg += `<text x="${padL + barW + 6}" y="${y + barH/2 + 4}" fill="#14532d" font-size="11" font-weight="600" font-family="Segoe UI">${p.runs}</text>`;
     });
     svg += `<defs><linearGradient id="gradGreen" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#2ecc71"/><stop offset="100%" stop-color="#27ae60"/>
+      <stop offset="0%" stop-color="#4caf7d"/><stop offset="100%" stop-color="#2e8b57"/>
     </linearGradient></defs></svg>`;
     document.getElementById("barChart").innerHTML = svg;
   }
 
-  /* ============================================================
-     SCATTER — Strike rate (x) vs Average (y)
-  ============================================================ */
   function renderScatterChart() {
     const W = 480, H = 220, padL = 50, padR = 20, padT = 14, padB = 30;
     const pts = computed.filter((p) => p.balls > 0 && p.matches > 0);
@@ -401,41 +308,36 @@
     const plotH = H - padT - padB;
 
     let svg = `<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">`;
-    // axes
-    svg += `<line x1="${padL}" y1="${H-padB}" x2="${W-padR}" y2="${H-padB}" stroke="#4a7a63" stroke-width="1"/>`;
-    svg += `<line x1="${padL}" y1="${padT}" x2="${padL}" y2="${H-padB}" stroke="#4a7a63" stroke-width="1"/>`;
+    svg += `<line x1="${padL}" y1="${H-padB}" x2="${W-padR}" y2="${H-padB}" stroke="#b8cfc0" stroke-width="1"/>`;
+    svg += `<line x1="${padL}" y1="${padT}" x2="${padL}" y2="${H-padB}" stroke="#b8cfc0" stroke-width="1"/>`;
 
-    // grid lines
     for (let g = 0; g <= 4; g++) {
       const y = padT + (plotH * g) / 4;
-      svg += `<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>`;
+      svg += `<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="#e8f0eb" stroke-width="1"/>`;
     }
 
-    // axis labels
-    svg += `<text x="${padL}" y="${H-8}" fill="#a7d7c5" font-size="10" font-family="Segoe UI">0</text>`;
-    svg += `<text x="${W-padR}" y="${H-8}" fill="#a7d7c5" font-size="10" text-anchor="end" font-family="Segoe UI">${maxSR.toFixed(0)} SR</text>`;
-    svg += `<text x="${padL-6}" y="${padT+4}" fill="#a7d7c5" font-size="10" text-anchor="end" font-family="Segoe UI">${maxAvg.toFixed(0)}</text>`;
-    svg += `<text x="${padL-6}" y="${H-padB}" fill="#a7d7c5" font-size="10" text-anchor="end" font-family="Segoe UI">0</text>`;
-    svg += `<text x="12" y="${H/2}" fill="#a7d7c5" font-size="10" transform="rotate(-90 12 ${H/2})" text-anchor="middle" font-family="Segoe UI">Average</text>`;
+    svg += `<text x="${padL}" y="${H-8}" fill="#6b8a7a" font-size="10" font-family="Segoe UI">0</text>`;
+    svg += `<text x="${W-padR}" y="${H-8}" fill="#6b8a7a" font-size="10" text-anchor="end" font-family="Segoe UI">${maxSR.toFixed(0)} SR</text>`;
+    svg += `<text x="${padL-6}" y="${padT+4}" fill="#6b8a7a" font-size="10" text-anchor="end" font-family="Segoe UI">${maxAvg.toFixed(0)}</text>`;
+    svg += `<text x="${padL-6}" y="${H-padB}" fill="#6b8a7a" font-size="10" text-anchor="end" font-family="Segoe UI">0</text>`;
+    svg += `<text x="12" y="${H/2}" fill="#6b8a7a" font-size="10" transform="rotate(-90 12 ${H/2})" text-anchor="middle" font-family="Segoe UI">Average</text>`;
 
-    // points
     pts.forEach((p) => {
       const x = padL + (p.strikeRate / maxSR) * plotW;
       const y = H - padB - (p.average / maxAvg) * plotH;
-      const color = p.role === "Bowler" ? "#3498db" : p.role === "All-rounder" ? "#f39c12" : "#2ecc71";
+      const color = p.role === "Bowler" ? "#3498db" : p.role === "All-rounder" ? "#f39c12" : "#2e8b57";
       svg += `<circle cx="${x}" cy="${y}" r="5" fill="${color}" stroke="#fff" stroke-width="1.5" opacity="0.9"><title>${escapeXml(p.name)} — SR ${p.strikeRate.toFixed(1)}, Avg ${p.average.toFixed(1)}</title></circle>`;
     });
 
-    // legend
     const legend = [
-      { c: "#2ecc71", t: "Batsman" },
+      { c: "#2e8b57", t: "Batsman" },
       { c: "#f39c12", t: "All-rounder" },
       { c: "#3498db", t: "Bowler" }
     ];
     legend.forEach((l, i) => {
       const lx = padL + 10 + i * 110;
       svg += `<circle cx="${lx}" cy="${padT + 10}" r="4" fill="${l.c}"/>`;
-      svg += `<text x="${lx + 8}" y="${padT + 13}" fill="#a7d7c5" font-size="9" font-family="Segoe UI">${l.t}</text>`;
+      svg += `<text x="${lx + 8}" y="${padT + 13}" fill="#6b8a7a" font-size="9" font-family="Segoe UI">${l.t}</text>`;
     });
 
     svg += `</svg>`;
@@ -452,25 +354,24 @@
      TABLE
   ============================================================ */
   const COLUMNS = [
-    { key: "name",        label: "Player" },
-    { key: "role",        label: "Role" },
-    { key: "matches",     label: "Mat" },
-    { key: "runs",        label: "Runs" },
-    { key: "balls",       label: "Balls" },
-    { key: "fours",       label: "4s" },
-    { key: "sixes",       label: "6s" },
-    { key: "average",     label: "Avg",       fmt: (v) => v.toFixed(1) },
-    { key: "strikeRate",  label: "SR",        fmt: (v) => v.toFixed(1) },
-    { key: "wickets",     label: "Wkts" },
-    { key: "economy",     label: "Econ",      fmt: (v) => v.toFixed(2) },
-    { key: "best",        label: "Best" }
+    { key: "name",       label: "Player" },
+    { key: "role",       label: "Role" },
+    { key: "matches",    label: "Mat" },
+    { key: "runs",       label: "Runs" },
+    { key: "balls",      label: "Balls" },
+    { key: "fours",      label: "4s" },
+    { key: "sixes",      label: "6s" },
+    { key: "average",    label: "Avg",   fmt: (v) => v.toFixed(1) },
+    { key: "strikeRate", label: "SR",    fmt: (v) => v.toFixed(1) },
+    { key: "wickets",    label: "Wkts" },
+    { key: "economy",    label: "Econ",  fmt: (v) => v.toFixed(2) },
+    { key: "best",       label: "Best" }
   ];
 
   function renderTable() {
     const thead = document.querySelector("#statsTable thead");
     const tbody = document.querySelector("#statsTable tbody");
 
-    // header
     thead.innerHTML = "<tr>" + COLUMNS.map((c) => {
       const sorted = sortCol === c.key;
       return `<th data-key="${c.key}" class="${sorted ? "sorted" : ""}">
@@ -478,30 +379,25 @@
       </th>`;
     }).join("") + "</tr>";
 
-    // sort
-    const dir = sortDir;
-    const col = sortCol;
+    const dir = sortDir, col = sortCol;
     filtered.sort((a, b) => {
       const va = a[col], vb = b[col];
       if (typeof va === "number" && typeof vb === "number") return (va - vb) * dir;
       return String(va).localeCompare(String(vb)) * dir;
     });
 
-    // body
     if (!filtered.length) {
       tbody.innerHTML = `<tr><td colspan="${COLUMNS.length}" class="no-data">No players match the filter</td></tr>`;
     } else {
-      tbody.innerHTML = filtered.map((p, i) => "<tr>" +
+      tbody.innerHTML = filtered.map((p) => "<tr>" +
         COLUMNS.map((c) => {
           let val = p[c.key];
           if (c.fmt && typeof val === "number") val = c.fmt(val);
-          if (c.key === "name") return `<td class="rank">${i + 1}</td><td>${escapeHtml(p.name)}</td>`.replace(/^<td class="rank">.*?<\/td>/, "") && `<td>${escapeHtml(p.name)}</td>`;
-          return `<td>${escapeHtml(val)}</td>`;
+          return `<td>${escapeXml(val)}</td>`;
         }).join("") +
-        "</tr>").join("");
+      "</tr>").join("");
     }
 
-    // attach sort handlers
     thead.querySelectorAll("th").forEach((th) => {
       th.addEventListener("click", () => {
         const key = th.dataset.key;
@@ -526,158 +422,22 @@
     renderTable();
     renderCount();
   }
-
   function renderCount() {
     document.getElementById("filterCount").textContent =
       `${filtered.length} of ${computed.length} players`;
   }
 
   /* ============================================================
-     CSV PARSING (for upload)
+     EVENTS + BOOT
   ============================================================ */
-  function parseCSV(text) {
-    const rows = [];
-    let row = [], cell = "", inQuotes = false;
-    for (let i = 0; i < text.length; i++) {
-      const ch = text[i], next = text[i + 1];
-      if (inQuotes) {
-        if (ch === '"' && next === '"') { cell += '"'; i++; }
-        else if (ch === '"') inQuotes = false;
-        else cell += ch;
-      } else {
-        if (ch === '"') inQuotes = true;
-        else if (ch === ",") { row.push(cell); cell = ""; }
-        else if (ch === "\n") { row.push(cell); rows.push(row); row = []; cell = ""; }
-        else if (ch === "\r") {}
-        else cell += ch;
-      }
-    }
-    if (cell.length > 0 || row.length > 0) { row.push(cell); rows.push(row); }
-    return rows.filter((r) => r.some((c) => c.trim() !== ""));
-  }
-
-  function csvToPlayers(text) {
-    const rows = parseCSV(text);
-    if (rows.length < 2) return [];
-    const headers = rows[0].map((h) => h.trim().toLowerCase());
-
-    // map header aliases to expected keys
-    const keyMap = {
-      name: ["name", "player", "player name"],
-      role: ["role", "type", "position"],
-      matches: ["matches", "mat", "m"],
-      runs: ["runs", "run", "total runs"],
-      balls: ["balls", "ball", "balls faced"],
-      fours: ["fours", "4s", "fours hit"],
-      sixes: ["sixes", "6s", "sixes hit"],
-      wickets: ["wickets", "wkts", "w"],
-      overs: ["overs", "over"],
-      runsConceded: ["runsconceded", "runs conceded", "conceded"],
-      best: ["best", "best score", "best bowling"]
-    };
-
-    const colIndex = {};
-    for (const [key, aliases] of Object.entries(keyMap)) {
-      const idx = headers.findIndex((h) => aliases.includes(h));
-      if (idx > -1) colIndex[key] = idx;
-    }
-    if (colIndex.name === undefined || colIndex.runs === undefined) {
-      throw new Error("CSV must contain at least 'name' and 'runs' columns");
-    }
-
-    return rows.slice(1).map((r) => {
-      const obj = {};
-      for (const [key, idx] of Object.entries(colIndex)) {
-        obj[key] = r[idx] !== undefined ? r[idx].trim() : "";
-      }
-      return obj;
-    });
-  }
-
-  /* ============================================================
-     DOWNLOAD STATS AS CSV
-  ============================================================ */
-  function downloadCSV() {
-    if (!filtered.length) { showToast("No data to download", "error"); return; }
-    const cols = ["name","role","matches","runs","balls","fours","sixes","average","strikeRate","wickets","overs","economy","best"];
-    const header = cols.join(",");
-    const rows = filtered.map((p) =>
-      cols.map((c) => {
-        let v = p[c];
-        if (typeof v === "number" && !Number.isInteger(v)) v = v.toFixed(2);
-        const s = String(v);
-        return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
-      }).join(",")
-    );
-    const csv = [header, ...rows].join("\n");
-    const blob = new Blob([csv], { type: "text/csv" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "cricket-stats.csv";
-    a.click();
-    URL.revokeObjectURL(url);
-    showToast("Stats CSV downloaded ⬇", "success");
-  }
-
-  /* ============================================================
-     HELPERS
-  ============================================================ */
-  function escapeHtml(s) {
-    return String(s).replace(/[&<>"']/g, (c) => ({
-      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-    }[c]));
-  }
-  let toastTimer = null;
-  function showToast(msg, type = "") {
-    const t = document.getElementById("toast");
-    t.textContent = msg;
-    t.className = "toast show " + type;
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => { t.className = "toast " + type; }, 2600);
-  }
-
-  /* ============================================================
-     EVENTS
-  ============================================================ */
-  document.getElementById("sampleBtn").addEventListener("click", () => {
-    loadPlayers(SAMPLE_DATA);
-    showToast("Sample data loaded ✅");
-  });
-
-  document.getElementById("uploadBtn").addEventListener("click", () => {
-    document.getElementById("fileInput").click();
-  });
-  document.getElementById("fileInput").addEventListener("change", (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
-    if (!file.name.toLowerCase().endsWith(".csv")) {
-      showToast("Please upload a CSV file", "error");
-      return;
-    }
-    const reader = new FileReader();
-    reader.onload = (ev) => {
-      try {
-        const arr = csvToPlayers(ev.target.result);
-        if (!arr.length) throw new Error("No rows found");
-        loadPlayers(arr);
-        showToast(`Loaded ${arr.length} players ✅`);
-      } catch (err) {
-        showToast("Error: " + err.message, "error");
-      }
-    };
-    reader.readAsText(file);
-    e.target.value = "";
-  });
-
   document.getElementById("searchInput").addEventListener("input", applyFilters);
   document.getElementById("roleFilter").addEventListener("change", applyFilters);
-  document.getElementById("downloadBtn").addEventListener("click", downloadCSV);
 
-  /* ============================================================
-     BOOT
-  ============================================================ */
-  loadPlayers(SAMPLE_DATA);
+  renderSummary();
+  renderBarChart();
+  renderScatterChart();
+  renderTable();
+  renderCount();
 </script>
 </body>
 </html>
